@@ -6,8 +6,17 @@
       "~/*": ["./*"],
       "@mfe/shared": ["../../packages/shared/src/index.ts"],
       "@mfe/shared/*": ["../../packages/shared/src/*"]
-    }
+    },
+    "types": ["@nuxt/kit", "node"],
+    "forceConsistentCasingInFileNames": true,
+    "ignoreDeprecations": "6.0"
   },
-  "include": ["./**/*", "../../packages/shared/src/**/*"],
+  "include": [
+    "./**/*",
+    "../../packages/shared/src/**/*",
+    ".nuxt/types/**/*.d.ts",
+    ".nuxt/**/*.ts",
+    ".nuxt/**/*.d.ts"
+  ],
   "exclude": ["node_modules", ".output", ".nuxt"]
 }

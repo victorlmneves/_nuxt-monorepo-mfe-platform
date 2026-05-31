@@ -19,6 +19,7 @@ export interface MfeDescriptor {
   exposedModule: string   // e.g. './App'
   framework: 'vue2' | 'vue3'
   color: string           // card accent color
+  requiresAuth: boolean  // whether this MFE requires authentication
 }
 
 // Contract every remote must expose via its MF module

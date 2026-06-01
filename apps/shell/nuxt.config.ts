@@ -1,47 +1,5 @@
 import { defineNuxtConfig } from "nuxt/config";
 
-// const sidebaseConfig = {
-//   isEnabled: true,
-//   provider: {
-//     type: "authjs",
-//     options: {
-//       providers: [
-//         {
-//           provider: "auth0",
-//           options: {
-//             clientId: process.env.NUXT_AUTH0_CLIENT_ID,
-//             clientSecret: process.env.NUXT_AUTH0_CLIENT_SECRET,
-//             issuer: process.env.NUXT_AUTH0_ISSUER_BASE_URL,
-//             encryption: {
-//               secret: process.env.NUXT_AUTH0_ENCRYPTION_SECRET,
-//             },
-//           },
-//         },
-//       ],
-//       callbacks: {
-//         async jwt({ token, account, profile }) {
-//           if (account) {
-//             token.accessToken = account.access_token;
-//             token.sub = profile?.sub;
-//           }
-//           return token;
-//         },
-//         async session({ session, token }) {
-//           session.accessToken = token.accessToken;
-//           session.user.id = token.sub;
-//           return session;
-//         },
-//       },
-//     },
-//   },
-//   sessionRefresh: {
-//     enablePeriodically: false,
-//     enableOnWindowFocus: false,
-//   },
-//   disableServerSideAuth: true,
-//   exclude: ["/auth/logout"],
-// };
-
 const sidebaseConfig = {
     isEnabled: true,
     provider: {

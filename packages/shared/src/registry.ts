@@ -1,4 +1,4 @@
-import type { MfeDescriptor } from '../types'
+import type { MfeDescriptor } from './types'
 
 // Remote URLs fall back to localhost for local dev.
 // In production set CHECKOUT_REMOTE_URL etc. in your environment.
@@ -21,6 +21,7 @@ export const MFE_REGISTRY: MfeDescriptor[] = [
     exposedModule: './App',
     framework: 'vue2',
     color: '#1976D2',
+    requiresAuth: false,
   },
   {
     id: 'admin',
@@ -33,6 +34,7 @@ export const MFE_REGISTRY: MfeDescriptor[] = [
     exposedModule: './App',
     framework: 'vue2',
     color: '#388E3C',
+    requiresAuth: true,
   },
   {
     id: 'profile',
@@ -45,6 +47,7 @@ export const MFE_REGISTRY: MfeDescriptor[] = [
     exposedModule: './App',
     framework: 'vue3',
     color: '#7B1FA2',
+    requiresAuth: true,
   },
   {
     id: 'dashboard',
@@ -57,5 +60,6 @@ export const MFE_REGISTRY: MfeDescriptor[] = [
     exposedModule: './App',
     framework: 'vue3',
     color: '#F57C00',
+    requiresAuth: false,
   },
 ]

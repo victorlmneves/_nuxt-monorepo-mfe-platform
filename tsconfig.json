@@ -1,11 +1,13 @@
 {
   "compilerOptions": {
+    "forceConsistentCasingInFileNames": true,
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
     "skipLibCheck": true,
     "jsx": "preserve",
+    "types": ["node"],
     "paths": {
       "@mfe/shared": ["./packages/shared/src/index.ts"],
       "@mfe/shared/*": ["./packages/shared/src/*"]

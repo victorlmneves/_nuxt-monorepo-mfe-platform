@@ -1,21 +1,30 @@
-import { useAuthStore } from '~/stores/auth'
-import { useAuth } from '#imports'
+// Nuxt 3 auto-imports defineNuxtRouteMiddleware, navigateTo, and useAuth in middleware
+import { useAuthStore } from "~/stores/auth";
+import type { RouteLocationNormalized } from "vue-router";
 
-export default defineNuxtRouteMiddleware(async (to) => {
-  if (to.path.startsWith('/api/auth')) return
+const HOME_ROUTE = "/";
+const LOGIN_ROUTE = "/login";
 
-  const { status } = useAuth()
-  const auth = useAuthStore()
+export default defineNuxtRouteMiddleware(
+  async (to: RouteLocationNormalized) => {
+    if (to.path.startsWith("/api/auth")) return;
 
-  if (status.value === 'authenticated') {
-    await auth.syncFromSession()
-  }
+    const { status } = useAuth();
+    const auth = useAuthStore();
 
-  const publicRoutes = ['/login']
-  if (status.value !== 'authenticated' && !publicRoutes.includes(to.path)) {
-    return navigateTo('/login')
-  }
-  if (status.value === 'authenticated' && to.path === '/login') {
-    return navigateTo('/')
-  }
-})
+    if (status.value === "loading") return;
+
+    if (status.value === "authenticated") {
+      await auth.syncFromSession();
+    }
+
+    const publicRoutes = [LOGIN_ROUTE];
+    if (status.value !== "authenticated" && !publicRoutes.includes(to.path)) {
+      return navigateTo(LOGIN_ROUTE);
+    }
+
+    if (status.value === "authenticated" && to.path === LOGIN_ROUTE) {
+      return navigateTo(HOME_ROUTE);
+    }
+  },
+);

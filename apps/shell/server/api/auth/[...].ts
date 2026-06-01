@@ -7,6 +7,7 @@ import { NuxtAuthHandler } from "#auth";
 import Auth0Provider from "next-auth/providers/auth0";
 // import { refreshToken } from '~/server/utils/refreshToken';
 import type { Session } from "next-auth";
+import type { JWT } from "next-auth/jwt";
 
 interface ICustomSession extends Session {
   sub?: string;
@@ -29,6 +30,7 @@ export default NuxtAuthHandler({
   debug: true,
   secret: AUTH0_ENCRYPTION_SECRET as string,
   providers: [
+    // @ts-expect-error You need to use .default here for it to work during SSR. May be fixed via Vite at some point
     Auth0Provider.default({
       id: "auth0",
       clientSecret: AUTH0_CLIENT_SECRET,
@@ -69,14 +71,14 @@ export default NuxtAuthHandler({
   //     error: '/signin',
   // },
   events: {
-    async session(message) {
+    async session(message: { token?: JWT }) {
       if (!message.token) {
         return;
       }
     },
   },
   callbacks: {
-    async redirect({ url, baseUrl }) {
+    async redirect({ url, baseUrl }: { url: string; baseUrl: string }) {
       try {
         // Validate inputs - if baseUrl is missing, we can't proceed safely
         if (!baseUrl) {
@@ -110,7 +112,17 @@ export default NuxtAuthHandler({
         return baseUrl || url || "/";
       }
     },
-    async jwt({ token, account, trigger, session }) {
+    async jwt({
+      token,
+      account,
+      trigger,
+      session,
+    }: {
+      token?: JWT;
+      account?: any;
+      trigger?: string;
+      session?: any;
+    }) {
       // Handle case where token or expiryDate might be undefined
       let expiryDate: number =
         (account?.expires_at as number) ?? (token?.expiresAt as number) ?? 0;
@@ -219,9 +231,3 @@ export default NuxtAuthHandler({
     },
   },
 });
-
-// import { defineEventHandler } from 'h3'
-// export default defineEventHandler((event) => {
-//   console.log('API handler hit!', event)
-//   return 'OK'
-// })

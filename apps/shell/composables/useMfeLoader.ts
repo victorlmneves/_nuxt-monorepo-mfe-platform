@@ -1,4 +1,5 @@
 import type { MfeDescriptor, RemoteMount, RemoteMountProps } from '@mfe/shared/types'
+import type { Ref } from 'vue';
 
 interface UseMfeLoader {
   mountMfe(el: HTMLElement, descriptor: MfeDescriptor, props: RemoteMountProps): Promise<void>
